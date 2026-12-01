@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScholarRank — Settings &amp; Datasets</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="topbar"></div>
+  <main class="container">
+    <header class="hero">
+      <img src="icons/icon128.png" alt="ScholarRank" class="hero-icon">
+      <div>
+        <h1>ScholarRank</h1>
+        <p>Configure Web of Science (SCIE / SSCI / AHCI / ESCI), Scopus / SCImago SJR datasets, classification rules, and optional API keys.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>Ranking Datasets</h2>
+        <span class="sec-sub">Built-in datasets work out of the box. Import newer CSV exports anytime.</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="badge sjr">Scopus · SCImago</span>
+              <h3>SCImago Journal Rank (SJR)</h3>
+            </div>
+            <span id="sjrState" class="status-pill">Loading…</span>
+          </div>
+          <p id="sjrDesc" class="desc">Checking dataset status…</p>
+          <div id="sjrDrop" class="dropzone" tabindex="0">
+            <input id="sjrFile" type="file" accept=".csv,.txt" hidden>
+            <strong>Drop SCImago CSV here</strong> or <span class="link">browse file</span>
+            <small>Download from <a href="https://www.scimagojr.com/journalrank.php" target="_blank" rel="noopener">scimagojr.com/journalrank.php</a> (“Download data”)</small>
+          </div>
+          <div class="card-foot">
+            <button id="sjrReset" class="btn hidden">Restore built-in SJR</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="badge wos">Web of Science · JCR</span>
+              <h3>Clarivate WoS / JCR Lists</h3>
+            </div>
+            <span id="wosState" class="status-pill">Loading…</span>
+          </div>
+          <p id="wosDesc" class="desc">Checking dataset status…</p>
+          <div class="hint-row">
+            <label for="wosEdition">Edition hint for CSV imports</label>
+            <select id="wosEdition">
+              <option value="auto">Auto-detect from file</option>
+              <option value="SCIE">SCIE (Science Citation Index Expanded)</option>
+              <option value="SSCI">SSCI (Social Sciences Citation Index)</option>
+              <option value="AHCI">AHCI (Arts &amp; Humanities Citation Index)</option>
+              <option value="ESCI">ESCI (Emerging Sources Citation Index)</option>
+            </select>
+          </div>
+          <div id="wosDrop" class="dropzone" tabindex="0">
+            <input id="wosFile" type="file" accept=".csv,.txt" multiple hidden>
+            <strong>Drop Clarivate JCR / MJL CSV(s) here</strong> or <span class="link">browse files</span>
+            <small>Multiple files merge automatically across editions (SCIE, SSCI, AHCI, ESCI)</small>
+          </div>
+          <div class="card-foot">
+            <button id="wosReset" class="btn hidden">Restore built-in JCR</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>Classification &amp; Display</h2>
+        <span class="sec-sub">Changes apply automatically to open Google Scholar tabs.</span>
+      </div>
+
+      <div class="card">
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <div>
+              <b>Show inline badges next to each paper</b>
+              <small>Displays crisp WoS (SCIE/ESCI), JCR quartile, Scopus, SJR quartile, and venue-type pills under each title.</small>
+            </div>
+            <input type="checkbox" id="showRowBadges">
+          </label>
+          <label class="toggle-row">
+            <div>
+              <b>Show SJR score inside Scopus pill</b>
+              <small>Displays the venue’s numerical SJR value alongside its Q1–Q4 quartile.</small>
+            </div>
+            <input type="checkbox" id="showSjrValue">
+          </label>
+          <label class="toggle-row">
+            <div>
+              <b>Show Scopus CiteScore inside Scopus pill</b>
+              <small>Displays the Scopus CiteScore (CS) value alongside the SJR quartile.</small>
+            </div>
+            <input type="checkbox" id="showCiteScore">
+          </label>
+          <label class="toggle-row">
+            <div>
+              <b>Show Journal Impact Factor (IF) inside WoS pill</b>
+              <small>Displays Clarivate JIF alongside the edition and JCR quartile.</small>
+            </div>
+            <input type="checkbox" id="showJif">
+          </label>
+          <label class="toggle-row">
+            <div>
+              <b>Automatically collect all pages of papers</b>
+              <small>Fetches paginated publications beyond the first 20/100 rows so profile totals are complete.</small>
+            </div>
+            <input type="checkbox" id="fetchAllPapers">
+          </label>
+          <label class="toggle-row">
+            <div>
+              <b>Resolve preprints to their published journal/conference version</b>
+              <small>When an arXiv/bioRxiv item has a published DOI version in OpenAlex, use the published venue for indexing counts.</small>
+            </div>
+            <input type="checkbox" id="usePublishedVersion">
+          </label>
+          <label class="toggle-row">
+            <div>
+              <b>Infer Scopus indexing for IEEE / ACM / Springer proceedings</b>
+              <small>Marks DOI-backed IEEE, ACM, Springer LNCS, SPIE, SciTePress, and IOS Press proceedings as likely Scopus-indexed when absent from SCImago.</small>
+            </div>
+            <input type="checkbox" id="inferProceedings">
+          </label>
+          <label class="toggle-row">
+            <div>
+              <b>Assign SJR quartiles to conference &amp; book series</b>
+              <small>Off by default: keeps conference/challenge proceedings unranked under quartile breakdowns even if the book series (e.g. LNCS) carries a quartile.</small>
+            </div>
+            <input type="checkbox" id="rankProceedings">
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="rankingView">Default ranking system view</label>
+          <select id="rankingView" style="height:36px;border-radius:9px;border:1px solid var(--line2);padding:0 10px;font:500 13px var(--font);color:var(--ink);background:#fff;">
+            <option value="both">Both (SCImago SJR + Web of Science JCR)</option>
+            <option value="sjr">SCImago / Scopus (SJR + CiteScore) only</option>
+            <option value="jcr">Web of Science / Clarivate (SCIE / ESCI / JCR) only</option>
+          </select>
+          <small>You can also switch views live at any time directly inside the Google Scholar sidebar card or report drawer.</small>
+        </div>
+        <div class="field">
+          <label for="pendingKeywords">Pending Scopus proceedings keywords (comma-separated)</label>
+          <input type="text" id="pendingKeywords" placeholder="MICCAI, LNCS, Lecture Notes, IEEE, ACM, Springer, SPIE">
+          <small>Recent papers (current or previous year) matching these keywords without a published DOI yet are tracked as pending Scopus indexing.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>Optional API Keys &amp; Polite Pool</h2>
+        <span class="sec-sub">Crossref and OpenAlex work with no key. Adding an email or key improves rate limits and document-level Scopus accuracy.</span>
+      </div>
+
+      <div class="card form-grid">
+        <div class="field">
+          <label for="email">Contact email (Crossref / OpenAlex polite pool)</label>
+          <input type="email" id="email" placeholder="you@university.edu">
+          <small>Sent only as the <code>mailto</code> query parameter to Crossref &amp; OpenAlex.</small>
+        </div>
+        <div class="field">
+          <label for="openalexKey">OpenAlex API key (optional)</label>
+          <input type="password" id="openalexKey" placeholder="Optional free key from openalex.org">
+          <small>Raises daily OpenAlex budget from shared IP limits.</small>
+        </div>
+        <div class="field full">
+          <label for="scopusKey">Elsevier Scopus API key (optional)</label>
+          <input type="password" id="scopusKey" placeholder="Optional key from dev.elsevier.com">
+          <small>Enables direct document-level verification in Scopus for individual conference and journal papers.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <h2>Maintenance</h2>
+        <span class="sec-sub">All caches, overrides, and imported files remain strictly in local browser storage.</span>
+      </div>
+
+      <div class="card maint">
+        <div class="maint-item">
+          <div>
+            <b>Metadata lookup cache</b>
+            <small id="cacheCount">Checking cached entries…</small>
+          </div>
+          <button id="clearCacheBtn" class="btn">Clear lookup cache</button>
+        </div>
+        <div class="maint-item">
+          <div>
+            <b>Manual paper overrides</b>
+            <small id="overrideCount">Checking saved overrides…</small>
+          </div>
+          <button id="clearOverridesBtn" class="btn danger">Reset manual overrides</button>
+        </div>
+      </div>
+    </section>
+
+    <footer style="text-align:center;font-size:12px;color:var(--muted);padding-top:4px;">
+      ScholarRank is an independent, unofficial companion tool and is not affiliated with Google, Clarivate, or Elsevier.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="shared/util.js"></script>
+  <script src="shared/datasets.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

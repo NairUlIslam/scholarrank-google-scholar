@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="52%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="64" y1="16" x2="64" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="q1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="q2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1e1b4b" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <!-- 96x96 icon centered inside 128x128 canvas (16px Chrome Web Store margin) -->
+  <rect x="16" y="16" width="96" height="96" rx="24" fill="url(#bg)" filter="url(#drop)"/>
+  <rect x="16" y="16" width="96" height="50" rx="24" fill="url(#sheen)"/>
+  <rect x="17" y="17" width="94" height="94" rx="23" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+
+  <!-- Stylized scholarly mortarboard crown -->
+  <polygon points="64,31 94,44 64,57 34,44" fill="#ffffff"/>
+  <path d="M46,51.5 V60 C46,64.2 54,67.5 64,67.5 C74,67.5 82,64.2 82,60 V51.5 L64,59.5 Z" fill="#e0e7ff" fill-opacity="0.92"/>
+  <!-- Tassel -->
+  <path d="M90,46 V59" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="90" cy="61" r="2.8" fill="#fbbf24"/>
+
+  <!-- Three ascending quartile ranking bars -->
+  <rect x="37" y="83" width="14" height="14" rx="4" fill="#c7d2fe"/>
+  <rect x="57" y="76" width="14" height="21" rx="4" fill="url(#q2)"/>
+  <rect x="77" y="68" width="14" height="29" rx="4" fill="url(#q1)"/>
+</svg>
