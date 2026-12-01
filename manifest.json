@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "ScholarRank for Google Scholar",
   "short_name": "ScholarRank",
-  "version": "1.0.0",
-  "description": "Show SCIE, ESCI, Scopus, CiteScore, SJR & JCR quartiles (Q1–Q4) directly on Google Scholar author profiles.",
+  "version": "1.0.1",
+  "description": "View journal indexing status, impact metrics, and quartile rankings (Q1–Q4) directly on Google Scholar author profiles.",
   "permissions": [
     "storage",
     "unlimitedStorage"
